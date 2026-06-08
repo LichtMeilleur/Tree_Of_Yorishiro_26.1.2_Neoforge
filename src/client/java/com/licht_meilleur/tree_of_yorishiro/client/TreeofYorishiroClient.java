@@ -1,5 +1,6 @@
 package com.licht_meilleur.tree_of_yorishiro.client;
 
+import com.licht_meilleur.tree_of_yorishiro.TreeofYorishiroMod;
 import com.licht_meilleur.tree_of_yorishiro.client.block.GrowingTreeOfYorishiroRenderer;
 import com.licht_meilleur.tree_of_yorishiro.client.block.SyokuninDeskPreviewRenderer;
 import com.licht_meilleur.tree_of_yorishiro.client.block.SyokuninDeskRenderer;
@@ -11,56 +12,62 @@ import com.licht_meilleur.tree_of_yorishiro.client.screen.YorisyokuninTradeScree
 import com.licht_meilleur.tree_of_yorishiro.registry.ModBlockEntities;
 import com.licht_meilleur.tree_of_yorishiro.registry.ModEntities;
 import com.licht_meilleur.tree_of_yorishiro.screen.ModScreenHandlers;
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-public class TreeofYorishiroClient implements ClientModInitializer {
+@EventBusSubscriber(
+        modid = TreeofYorishiroMod.MOD_ID,
+        value = Dist.CLIENT
 
-    @Override
-    public void onInitializeClient() {
-        BlockEntityRenderers.register(
-                ModBlockEntities.GROWING_TREE_OF_YORISHIRO,
+)
+public final class TreeofYorishiroClient {
+
+    private TreeofYorishiroClient() {
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(
+                ModBlockEntities.GROWING_TREE_OF_YORISHIRO.get(),
                 GrowingTreeOfYorishiroRenderer::new
         );
 
-        BlockEntityRenderers.register(
-                ModBlockEntities.TREE_PART,
+        event.registerBlockEntityRenderer(
+                ModBlockEntities.TREE_PART.get(),
                 TreeOfYorishiroRenderer::new
         );
 
-
-        BlockEntityRenderers.register(
-                ModBlockEntities.SYOKUNIN_DESK,
+        event.registerBlockEntityRenderer(
+                ModBlockEntities.SYOKUNIN_DESK.get(),
                 SyokuninDeskRenderer::new
         );
 
-
-        EntityRendererRegistry.register(
-                ModEntities.CHIBISHIRO,
+        event.registerEntityRenderer(
+                ModEntities.CHIBISHIRO.get(),
                 ChibishiroRenderer::new
         );
 
-        EntityRendererRegistry.register(
-                ModEntities.YORISYOKUNIN,
+        event.registerEntityRenderer(
+                ModEntities.YORISYOKUNIN.get(),
                 YorisyokuninRenderer::new
         );
+    }
 
-        MenuScreens.register(
-                ModScreenHandlers.TREE_OF_YORISHIRO,
+    @SubscribeEvent
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(
+                ModScreenHandlers.TREE_OF_YORISHIRO.get(),
                 TreeOfYorishiroScreen::new
         );
 
-        MenuScreens.register(
-                ModScreenHandlers.YORISYOKUNIN_TRADE,
+        event.register(
+                ModScreenHandlers.YORISYOKUNIN_TRADE.get(),
                 YorisyokuninTradeScreen::new
         );
-
-
-        SyokuninDeskPreviewRenderer.register();
-
-
-
     }
+
 }

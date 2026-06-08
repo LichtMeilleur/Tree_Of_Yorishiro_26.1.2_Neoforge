@@ -84,6 +84,30 @@ public class YorisyokuninTradeScreen extends AbstractContainerScreen<Yorisyokuni
             if (name.length() > 12) {
                 name = name.substring(0, 12);
             }
+            graphics.text(this.font, name, panelX + 22, ry + 5, 0xFFFFFFFF, true);
+
+        }
+    }
+
+    private void drawRecipeTexts(GuiGraphicsExtractor graphics) {
+        List<YorisyokuninRecipeDef> recipes = this.menu.getRecipes();
+
+        int panelX = 28;
+        int panelY = 22;
+        int entryHeight = 20;
+        int visibleCount = 6;
+
+        for (int i = 0; i < visibleCount; i++) {
+            int recipeIndex = recipeScroll + i;
+            if (recipeIndex >= recipes.size()) break;
+
+            YorisyokuninRecipeDef recipe = recipes.get(recipeIndex);
+            int ry = panelY + i * entryHeight;
+
+            String name = recipe.getOutput().getHoverName().getString();
+            if (name.length() > 12) {
+                name = name.substring(0, 12);
+            }
 
             graphics.text(this.font, name, panelX + 22, ry + 5, 0xFFFFFF, false);
         }
@@ -155,6 +179,17 @@ public class YorisyokuninTradeScreen extends AbstractContainerScreen<Yorisyokuni
 
         Component text = Component.literal("つくる");
         int tx = bx + (bw - this.font.width(text)) / 2;
+
+    }
+
+    private void drawCraftButtonText(GuiGraphicsExtractor graphics) {
+        int bx = 150;
+        int by = 108;
+        int bw = 56;
+
+        Component text = Component.literal("つくる");
+        int tx = bx + (bw - this.font.width(text)) / 2;
+
         graphics.text(this.font, text, tx, by + 6, 0xFFFFFFFF, false);
     }
 
@@ -244,5 +279,11 @@ public class YorisyokuninTradeScreen extends AbstractContainerScreen<Yorisyokuni
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        drawRecipeTexts(graphics);
+        drawCraftButtonText(graphics);
     }
 }

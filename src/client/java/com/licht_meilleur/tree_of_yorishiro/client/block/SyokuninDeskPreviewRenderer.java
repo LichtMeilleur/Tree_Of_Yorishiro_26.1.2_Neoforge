@@ -2,7 +2,9 @@ package com.licht_meilleur.tree_of_yorishiro.client.block;
 
 import com.licht_meilleur.tree_of_yorishiro.block.SyokuninDeskBlock;
 import com.licht_meilleur.tree_of_yorishiro.item.YorisyokuninSummonItem;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,10 +12,12 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 
+@EventBusSubscriber
 public class SyokuninDeskPreviewRenderer {
 
-    public static void register() {
-        ClientTickEvents.END_CLIENT_TICK.register(client -> tick(client));
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        tick(Minecraft.getInstance());
     }
 
     private static void tick(Minecraft mc) {
